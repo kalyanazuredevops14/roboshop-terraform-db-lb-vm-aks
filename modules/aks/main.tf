@@ -11,7 +11,17 @@ resource "azurerm_kubernetes_cluster" "example" {
         vm_size    = "Standard_D2s_v3"
     }
 
+    node_provisioning_profile {
+        mode = "Manual"
+    }
+
     identity {
         type = "SystemAssigned"
     }
+}
+resource "azurerm_role_assignment" "aks_acr_pull" {
+  principal_id                     = azurerm_kubernetes_cluster.example.kubelet_identity[0].object_id
+  role_definition_name             = "AcrPull"
+  scope                            = azurerm_container_registry.acr.id
+  skip_service_principal_aad_check = true
 }
