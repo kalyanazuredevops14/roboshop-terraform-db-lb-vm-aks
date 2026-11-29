@@ -17,4 +17,5 @@ module "aks" {
   env = var.env
   rg_name     = data.azurerm_resource_group.main.name
   rg_location = data.azurerm_resource_group.main.location
+  subnet_id = var.subnet_id
 }
