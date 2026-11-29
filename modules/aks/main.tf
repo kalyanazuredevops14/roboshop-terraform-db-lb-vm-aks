@@ -9,11 +9,18 @@ resource "azurerm_kubernetes_cluster" "example" {
         name       = "default"
         node_count = 1
         vm_size    = "Standard_DS2_v2"
+        vnet_subnet_id = var.subnet_id
     }
 
     node_provisioning_profile {
         mode = "Manual"
     }
+
+    network_profile {
+        network_policy = "azure"
+        network_plugin = "azure"
+    }
+
 
     identity {
         type = "SystemAssigned"
