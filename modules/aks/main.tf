@@ -19,3 +19,10 @@ resource "azurerm_kubernetes_cluster" "example" {
         type = "SystemAssigned"
     }
 }
+
+resource "azurerm_role_assignment" "registry" {
+  principal_id                     = azurerm_kubernetes_cluster.example.kubelet_identity[0].object_id
+  role_definition_name             = "AcrPull"
+  scope                            = "/subscriptions/396632f7-adca-488d-bb48-22d93391890f/resourceGroups/denmark-east-rg/providers/Microsoft.ContainerRegistry/registries/kaldevops14"
+  skip_service_principal_aad_check = true
+}
