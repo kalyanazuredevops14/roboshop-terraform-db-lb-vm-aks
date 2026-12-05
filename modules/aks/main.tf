@@ -33,3 +33,20 @@ resource "azurerm_role_assignment" "registry" {
   scope                            = "/subscriptions/396632f7-adca-488d-bb48-22d93391890f/resourceGroups/denmark-east-rg/providers/Microsoft.ContainerRegistry/registries/kaldevops14"
   skip_service_principal_aad_check = true
 }
+
+resource "azurerm_kubernetes_cluster_node_pool" "pool1" {
+  name                  = "pool1"
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.main.id
+  vm_size               = "Standard_D2s_v3"
+  vnet_subnet_id        = var.subnet_id
+
+  node_count           = 4
+  auto_scaling_enabled = true
+  min_count            = 4
+  max_count            = 20
+
+  lifecycle {
+    ignore_changes = [upgrade_settings]
+  }
+
+}
