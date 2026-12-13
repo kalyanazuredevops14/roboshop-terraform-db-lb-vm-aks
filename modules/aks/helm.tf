@@ -14,7 +14,7 @@ resource "helm_release" "traefik_ingress" {
 }
 
 resource "helm_release" "promethues" {
-  depends_on = [ null_resource.kube_config, helm_release.traefik_ingress ]
+  depends_on = [ null_resource.kube_config, helm_release.traefik_ingress, helm_release.external_dns ]
   name       = "pstack"
   repository = "oci://ghcr.io/prometheus-community/charts/"
   chart      = "kube-prometheus-stack"
