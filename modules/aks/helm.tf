@@ -44,8 +44,8 @@ resource "helm_release" "promethues" {
               job_name = "azure-vms"
               azure_sd_configs = [
                 {
-                  subscription_id = "d4c25bd1-8616-4fe1-9adb-744c5b1933ec"
-                  tenant_id       = "396632f7-adca-488d-bb48-22d93391890f"
+                  subscription_id = "396632f7-adca-488d-bb48-22d93391890f"
+                  tenant_id       = "d4c25bd1-8616-4fe1-9adb-744c5b1933ec"
                   client_id       = data.azurerm_key_vault_secret.PrometheusClientID.value
                   client_secret   = data.azurerm_key_vault_secret.PrometheusClientPassword.value
                   port            = 9100

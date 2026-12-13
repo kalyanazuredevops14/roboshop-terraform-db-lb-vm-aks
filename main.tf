@@ -13,9 +13,9 @@ module "db" {
 }
 
 module "aks" {
-  source = "./modules/aks"
-  env = var.env
+  source      = "./modules/aks"
+  env         = var.env
   rg_name     = data.azurerm_resource_group.main.name
   rg_location = data.azurerm_resource_group.main.location
-  subnet_id = var.subnet_id
+  subnet_id   = var.subnet_id
 }
