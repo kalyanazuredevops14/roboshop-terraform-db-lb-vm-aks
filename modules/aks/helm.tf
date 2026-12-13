@@ -70,10 +70,7 @@ resource "helm_release" "externaldns" {
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns"
 
-  values = [ 
-    yamlencode( {
-        provider = { name = "azure"}
-        policy        = "sync"
-    }    )
-   ]
+  values = [
+    file("${path.module}/helm-values/external-dns.yml")
+  ]
 }
