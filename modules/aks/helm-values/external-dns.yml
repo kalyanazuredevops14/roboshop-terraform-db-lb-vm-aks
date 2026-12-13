@@ -11,6 +11,8 @@ extraVolumeMounts:
 provider:
   name: azure
 
+policy: sync
+
 podLabels:
   azure.workload.identity/use: "true"
 
