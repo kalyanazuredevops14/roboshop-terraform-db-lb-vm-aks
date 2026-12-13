@@ -7,6 +7,7 @@ resource "null_resource" "kube_config" {
 }
 
 resource "helm_release" "traefik_ingress" {
+  depends_on = [ null_resource.kube_config ]
   name       = "traefik"
   repository = "https://traefik.github.io/charts"
   chart      = "traefik"
