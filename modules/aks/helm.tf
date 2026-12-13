@@ -64,7 +64,7 @@ EOF
 
 }
 
-resource "helm_release" "externaldns" {
+resource "helm_release" "external_dns" {
   depends_on = [ null_resource.external-dns-secret ]
   chart      = "external-dns"
   name       = "external-dns"
