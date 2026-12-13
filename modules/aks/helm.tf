@@ -43,7 +43,29 @@ resource "helm_release" "promethues" {
   ]
 }
 
+## External DNS Helm chart secret
+resource "null_resource" "external-dns-secret" {
+  depends_on = [
+    null_resource.kube_config
+  ]
+
+  provisioner "local-exec" {
+    command = <<EOF
+echo '{
+  "tenantId": "d4c25bd1-8616-4fe1-9adb-744c5b1933ec",
+  "subscriptionId": "396632f7-adca-488d-bb48-22d93391890f",
+  "resourceGroup": "${var.rg_name}",
+  "aadClientId": "${data.azurerm_key_vault_secret.ClientID.value}",
+  "aadClientSecret": "${data.azurerm_key_vault_secret.ClientPassword.value}"
+}' >/tmp/azure.json
+kubectl create secret generic azure-config-file --from-file /tmp/azure.json
+EOF
+  }
+
+}
+
 resource "helm_release" "externaldns" {
+  depends_on = [ null_resource.external-dns-secret ]
   chart      = "external-dns"
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns"
