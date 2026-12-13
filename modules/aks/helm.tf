@@ -38,6 +38,37 @@ resource "helm_release" "promethues" {
           paths            = ["/"]
           pathType         = "Prefix"
         }
+                prometheusSpec = {
+          additionalScrapeConfigs = [
+            {
+              job_name = "azure-vms"
+              azure_sd_configs = [
+                {
+                  subscription_id = "d4c25bd1-8616-4fe1-9adb-744c5b1933ec"
+                  tenant_id       = "396632f7-adca-488d-bb48-22d93391890f"
+                  client_id       = data.azurerm_key_vault_secret.PrometheusClientID.value
+                  client_secret   = data.azurerm_key_vault_secret.PrometheusClientPassword.value
+                  port            = 9100
+                  resource_group  = var.rg_name
+                }
+              ]
+              relabel_configs = [
+                {
+                  source_labels = ["__meta_azure_machine_name"]
+                  target_label  = "instance_name"
+                },
+                {
+                  source_labels = ["__meta_azure_machine_resource_group"]
+                  target_label  = "resource_group"
+                },
+                {
+                  source_labels = ["__meta_azure_machine_location"]
+                  target_label  = "region"
+                }
+              ]
+            }
+          ]
+        }
       }
     })
   ]
