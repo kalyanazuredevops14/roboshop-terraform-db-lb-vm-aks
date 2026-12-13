@@ -43,7 +43,7 @@ resource "helm_release" "promethues" {
   ]
 }
 
-resource "helm_release" "external_dns" {
+resource "helm_release" "externaldns" {
   chart      = "external-dns"
   name       = "external-dns"
   repository = "https://kubernetes-sigs.github.io/external-dns"
