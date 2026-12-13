@@ -51,6 +51,7 @@ resource "helm_release" "external_dns" {
   values = [ 
     yamlencode( {
         provider = { name = "azure"}
+        policy        = "sync"
     }    )
    ]
 }
