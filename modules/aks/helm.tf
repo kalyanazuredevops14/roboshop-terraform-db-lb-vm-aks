@@ -18,4 +18,27 @@ resource "helm_release" "promethues" {
   name       = "pstack"
   repository = "oci://ghcr.io/prometheus-community/charts/"
   chart      = "kube-prometheus-stack"
+  
+  values = [
+    yamlencode({
+      grafana = {
+        ingress = {
+          enabled          = true
+          ingressClassName = "traefik"
+          hosts            = ["grafana-${var.env}.kaldevops14.online"]
+          path             = "/"
+          pathType         = "Prefix"
+        }
+      }
+      prometheus = {
+        ingress = {
+          enabled          = true
+          ingressClassName = "traefik"
+          hosts            = ["prometheus-${var.env}.kaldevops14.online"]
+          paths            = ["/"]
+          pathType         = "Prefix"
+        }
+      }
+    })
+  ]
 }
