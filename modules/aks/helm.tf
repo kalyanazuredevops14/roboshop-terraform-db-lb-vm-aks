@@ -38,7 +38,7 @@ resource "helm_release" "promethues" {
           paths            = ["/"]
           pathType         = "Prefix"
         }
-                prometheusSpec = {
+        prometheusSpec = {
           additionalScrapeConfigs = [
             {
               job_name = "azure-vms"
