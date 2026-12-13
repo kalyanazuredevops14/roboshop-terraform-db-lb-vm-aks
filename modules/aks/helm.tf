@@ -50,7 +50,7 @@ resource "helm_release" "external_dns" {
 
   values = [ 
     yamlencode( {
-        provider = "azure"
+        provider = { name = "azure"}
     }    )
    ]
 }
