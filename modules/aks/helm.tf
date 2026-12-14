@@ -105,3 +105,4 @@ resource "helm_release" "external_dns" {
     file("${path.module}/helm-values/external-dns.yml")
   ]
 }
+

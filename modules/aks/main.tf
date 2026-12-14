@@ -4,11 +4,12 @@ resource "azurerm_kubernetes_cluster" "example" {
     resource_group_name = var.rg_name
     dns_prefix          = "roboshop-${var.env}"
     kubernetes_version = "1.35.4"
+    sku_tier            = "Free"
 
     default_node_pool {
         name       = "default"
         node_count = 1
-        vm_size    = "Standard_DS2_v2"
+        vm_size    = "Standard_B2s_v2"
         vnet_subnet_id = var.subnet_id
     }
 
@@ -37,13 +38,13 @@ resource "azurerm_role_assignment" "registry" {
 resource "azurerm_kubernetes_cluster_node_pool" "pool1" {
   name                  = "pool1"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.example.id
-  vm_size               = "Standard_D2s_v5"
+  vm_size               = "Standard_B2s_v2"
   vnet_subnet_id        = var.subnet_id
 
-  node_count           = 3
+  node_count           = 1
   auto_scaling_enabled = true
-  min_count            = 3
-  max_count            = 20
+  min_count            = 1
+  max_count            = 3
 
   lifecycle {
     ignore_changes = [upgrade_settings]
